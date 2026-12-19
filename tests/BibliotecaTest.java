@@ -26,6 +26,14 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+        // Pruebas del año de publicación (v1.1)
+        Libro d = b.agregar("Libro D", "Autor D", 2001);
+        comprobar(d.anio() == 2001, "Guardar el año de publicación");
+        comprobar(c.anio() == 0, "Año 0 en libros añadidos sin año");
+        b.prestar(d.id(), "Ana");
+        comprobar(b.listar().get(1).anio() == 2001, "Conservar el año al prestar");
+        b.devolver(d.id());
+        comprobar(b.listar().get(1).anio() == 2001, "Conservar el año al devolver");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
