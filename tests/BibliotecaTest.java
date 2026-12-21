@@ -34,6 +34,12 @@ public class BibliotecaTest {
         comprobar(b.listar().get(1).anio() == 2001, "Conservar el año al prestar");
         b.devolver(d.id());
         comprobar(b.listar().get(1).anio() == 2001, "Conservar el año al devolver");
+        // Pruebas de la búsqueda por año (v1.2)
+        b.agregar("Libro E", "Autor E", 2001);
+        b.agregar("Libro F", "Autor F", 1999);
+        comprobar(b.buscarPorAnio(1999).size() == 1 && b.buscarPorAnio(1999).get(0).titulo().equals("Libro F"), "Buscar un año con libros");
+        comprobar(b.buscarPorAnio(1800).isEmpty(), "Buscar un año sin libros");
+        comprobar(b.buscarPorAnio(2001).size() == 2, "Buscar varios libros del mismo año");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
