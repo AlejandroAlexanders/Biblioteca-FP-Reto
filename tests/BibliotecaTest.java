@@ -40,6 +40,15 @@ public class BibliotecaTest {
         comprobar(b.buscarPorAnio(1999).size() == 1 && b.buscarPorAnio(1999).get(0).titulo().equals("Libro F"), "Buscar un año con libros");
         comprobar(b.buscarPorAnio(1800).isEmpty(), "Buscar un año sin libros");
         comprobar(b.buscarPorAnio(2001).size() == 2, "Buscar varios libros del mismo año");
+        // Pruebas de las estadísticas (v1.3)
+        Biblioteca est = new Biblioteca();
+        comprobar(est.contarTotal() == 0 && est.contarPrestados() == 0 && est.contarDisponibles() == 0, "Estadísticas de una biblioteca vacía");
+        Libro uno = est.agregar("Libro 1", "Autor 1", 2000);
+        est.agregar("Libro 2", "Autor 2", 2010);
+        est.agregar("Libro 3", "Autor 3", 2020);
+        comprobar(est.contarTotal() == 3 && est.contarPrestados() == 0 && est.contarDisponibles() == 3, "Estadísticas con libros sin prestar");
+        est.prestar(uno.id(), "Ana");
+        comprobar(est.contarPrestados() == 1 && est.contarDisponibles() == 2 && est.contarPrestados() + est.contarDisponibles() == est.contarTotal(), "Estadísticas con libros prestados");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
