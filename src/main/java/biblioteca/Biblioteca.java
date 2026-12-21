@@ -24,6 +24,18 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
+    // Busca los libros de un año de publicación (v1.2)
+    public List<Libro> buscarPorAnio(int anio) {
+        List<Libro> encontrados = new ArrayList<>();
+        // Recorremos todos los libros y guardamos los que son de ese año
+        for (Libro libro : libros.values()) {
+            if (libro.anio() == anio) {
+                encontrados.add(libro);
+            }
+        }
+        return encontrados;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
