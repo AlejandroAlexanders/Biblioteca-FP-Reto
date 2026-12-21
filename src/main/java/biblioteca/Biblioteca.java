@@ -36,6 +36,37 @@ public class Biblioteca {
         return encontrados;
     }
 
+    // Cuenta todos los libros de la biblioteca (v1.3)
+    public int contarTotal() {
+        int total = 0;
+        for (Libro libro : libros.values()) {
+            total++;
+        }
+        return total;
+    }
+
+    // Cuenta los libros que están prestados (v1.3)
+    public int contarPrestados() {
+        int prestados = 0;
+        for (Libro libro : libros.values()) {
+            if (!libro.disponible()) {
+                prestados++;
+            }
+        }
+        return prestados;
+    }
+
+    // Cuenta los libros que están disponibles (v1.3)
+    public int contarDisponibles() {
+        int disponibles = 0;
+        for (Libro libro : libros.values()) {
+            if (libro.disponible()) {
+                disponibles++;
+            }
+        }
+        return disponibles;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
