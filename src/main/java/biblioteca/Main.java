@@ -11,8 +11,8 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka", 1915);
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.2 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por año\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.3 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por año\n7. Ver estadísticas\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -54,6 +54,12 @@ public class Main {
                                 String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
                                 System.out.printf("%d | %s | %s | %d | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.anio(), estado);
                             }
+                        }
+                        case "7" -> {
+                            // Mostrar el resumen de la biblioteca (v1.3)
+                            System.out.println("Total de libros: " + biblioteca.contarTotal());
+                            System.out.println("Libros prestados: " + biblioteca.contarPrestados());
+                            System.out.println("Libros disponibles: " + biblioteca.contarDisponibles());
                         }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
