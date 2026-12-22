@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.0 — Reto 1.2
+# Biblioteca-FP v1.3 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros, buscarlos por año de publicación y ver las estadísticas de la biblioteca. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -34,20 +34,30 @@ java -cp out biblioteca.Main
 
 | Opción | Acción |
 |---|---|
-| 1 | Listar libros, ID, título, autor y estado. |
-| 2 | Añadir un libro con título y autor. |
+| 1 | Listar libros: ID, título, autor, año de publicación y estado. |
+| 2 | Añadir un libro con título, autor y año de publicación. |
 | 3 | Prestar un libro disponible indicando ID y prestatario. |
 | 4 | Devolver un libro prestado indicando ID. |
 | 5 | Eliminar un libro disponible por ID. |
+| 6 | Buscar los libros de un año de publicación. |
+| 7 | Ver estadísticas: total de libros, prestados y disponibles. |
 | 0 | Salir. |
+
+### Mejoras realizadas
+
+| Versión | Mejora | Por qué | Diseño | Pruebas |
+|---|---|---|---|---|
+| v1.1 | Año de publicación de los libros | Guardar más información de cada libro. | [Diseño](docs/diseno-anio.md) | [Pruebas](tests/pruebas-anio.md) |
+| v1.2 | Búsqueda por año de publicación | Encontrar los libros de un año sin revisar toda la lista. | [Diseño](docs/diseno-busqueda-anio.md) | [Pruebas](tests/pruebas-busqueda-anio.md) |
+| v1.3 | Estadísticas de la biblioteca | Ver el estado de la biblioteca sin contar los libros uno por uno. | [Diseño](docs/diseno-estadisticas.md) | [Pruebas](tests/pruebas-estadisticas.md) |
 
 ## 4. Estructura
 
 - `src/main/java/biblioteca/Main.java`: menú y entrada/salida de consola.
 - `src/main/java/biblioteca/Libro.java`: modelo de datos.
-- `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos y validaciones.
-- `docs/`: arquitectura y documentación de las próximas versiones.
-- `tests/`: pruebas iniciales e informes futuros.
+- `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos, búsqueda por año, estadísticas y validaciones.
+- `docs/`: arquitectura y documentos de diseño de cada versión.
+- `tests/`: pruebas automáticas y resultados de cada versión.
 - `.github/`: plantillas de Issues, PR y guías de ramas, commits, Milestones y Releases.
 - `.gitignore`: excluye binarios, archivos locales y datos generados.
 
